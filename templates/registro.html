@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Completar registro | Polla Mundialista 2026</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/registro.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+</head>
+
+<body class="registro-page">
+
+    <!-- Fondo partículas -->
+    <div class="gold-particles"></div>
+
+    <!-- Overlay oscuro -->
+    <div class="blur-bg-overlay"></div>
+
+    <!-- CONTENEDOR -->
+    <main class="registro-container">
+
+        <!-- Spotlight detrás del panel -->
+        <div class="spotlight"></div>
+
+        <!-- Panel principal -->
+        <section class="registro-panel">
+
+            <div class="registro-header">
+                <h2>Completar registro</h2>
+                <p class="registro-user">
+                    Usuario validado<br>
+                    <strong>{{ correo }}</strong>
+                </p>
+            </div>
+
+           <form id="registroForm"
+                  method="post"
+                  action="{{ url_for('routes.guardar_registro') }}"
+                  class="registro-form">
+                <input type="hidden" name="correo" value="{{ correo }}">
+                <div class="input-field password-field">
+                    <input type="password" name="password" id="password" required>
+                    <label for="password">Contraseña</label>
+                    <span class="toggle-password material-symbols-rounded" data-target="password">visibility</span>
+                </div>
+                <div class="input-field password-field">
+                    <input type="password" name="confirm_password" id="confirm_password" required>
+                    <label for="confirm_password">Confirmar contraseña</label>
+                    <span class="toggle-password material-symbols-rounded" data-target="confirm_password">visibility</span>
+                </div>
+                <div class="registro-hint">
+                    <span class="material-symbols-rounded">lock</span>
+                    Tus datos están protegidos y cifrados
+                </div>
+                <button type="submit" class="btn-submit">
+                    Finalizar registro
+                </button>
+            </form>
+
+        </section>
+    </main>
+
+    <!-- MODAL CONFIRMACIÓN -->
+    <div id="confirmModal" class="confirm-modal">
+        <div class="confirm-box">
+            <h3>Confirmación</h3>
+            <p>¿Estás seguro de que tus datos son correctos?</p>
+            <div class="confirm-buttons">
+                <button id="confirmYes" class="btn-confirm">Sí, guardar</button>
+                <button id="confirmNo" class="btn-cancel">No, revisar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='js/registro.js') }}"></script>
+
+</body>
+</html>
